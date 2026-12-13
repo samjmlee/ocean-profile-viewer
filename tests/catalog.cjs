@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  try{
  const page=await browser.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- const base=process.env.VIEWER_URL||'http://127.0.0.1:8773/';
+ const base=process.env.VIEWER_URL||'http://127.0.0.1:8767/';
  await page.goto(base);
  const keys=await page.locator('#publicTop option').evaluateAll(opts=>opts.map(o=>o.value));
  assert.ok(keys.includes('6'));
@@ -25,3 +25,4 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
