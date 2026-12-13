@@ -29,6 +29,7 @@ jobs:
           python serve.py > viewer.log 2>&1 &
           python -c "import time,urllib.request; time.sleep(2); print(urllib.request.urlopen('http://127.0.0.1:8767/').status)"
           npm test
+          node tests/catalog.cjs 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -4,11 +4,11 @@
 
 **[Open the browser viewer](https://samjmlee.github.io/ocean-profile-viewer/)** · [Scientific methods](docs/METHODS.md) · [Input formats](docs/FORMATS.md) · [Sources and citations](docs/SOURCES.md)
 
-Research preview, v0.1.0. Independent community software, not an official WHOI product. The bundled demo is explicitly **synthetic**; scientific observations are not bundled or uploaded to our servers.
+Research preview, v0.1.0. Independent community software, not an official WHOI product. The bundled demo is explicitly **synthetic**; the public catalog contains processed WHOI TOP observations. Files opened from your computer stay in your browser.
 
 ## Start in one minute
 
-1. Open the browser viewer above and choose **Load synthetic demo**.
+1. Open [TOP-6 Level 2](https://samjmlee.github.io/ocean-profile-viewer/?top=6) directly or choose **Load synthetic demo** to practice.
 2. Switch between **2D · Profiles** and **3D · Drift & section**. Both use the same imported dataset and retain the selected time (or the nearest available profile in the 3D phase).
 3. In 2D, choose **Pause only → Auto-fit observed dbar** to inspect a near-ice interval. Choose points or lines, fit x axes, or enter manual limits.
 4. Load your prepared `.json` or `.json.gz` with **Open local dataset**. Multiple deployments appear in the dataset menu.
@@ -100,7 +100,7 @@ npx playwright install chromium
 npm test
 ```
 
-`BROWSER_PATH` optionally selects an installed browser; `VIEWER_URL` overrides the test URL. `TEST_IMPORT` adds a local real-data import to the browser test. The repository includes only generated fixtures and synthetic observations; private/raw datasets are ignored. GitHub Actions runs converter and browser tests and publishes only `web/` to Pages after tests pass.
+`BROWSER_PATH` optionally selects an installed browser; `VIEWER_URL` overrides the test URL. `TEST_IMPORT` adds a local real-data import to the browser test. The public TOP catalog lives in web/top/. Private imports and raw files are ignored. GitHub Actions runs converter and browser tests and publishes only `web/` to Pages after tests pass.
 
 ## Attribution and license
 
@@ -120,4 +120,10 @@ The **Observation date range · UTC** controls show the full file coverage and t
 
 Initial 3D display bins follow reported pressure spacing (0.25, 1 or 2 dbar); you can change them. Larger datasets may need wider display bins or a shorter date selection. The 3D view also draws sampled observation points, so gaps that prevent curtain triangles do not hide the entire dataset. Up to 1,200 profile positions and 180 valid depth bins per displayed profile are sampled for this point layer; all imported observations remain available in 2D.
 
-TOP6 validation used the complete locally available Level 2 file, **2022-09-27 to 2024-05-11**, with 12,728 profiles and 1,040,385 retained samples (~1 dbar spacing). This Level 2 layout does not identify phases: it is correctly shown as unclassified. A separate native Level 1 file for **2023-04-01 through 2023-04-07** retains 84 yo-yo profiles and 266,845 samples with motor-time phase segmentation. Full native Level 1 conversion exceeded this workstation's memory; use explicit date chunks for large native files, rather than silently truncating profiles. These local observation files are not committed.
+TOP6 validation used the complete locally available Level 2 file, **2022-09-27 to 2024-05-11**, with 12,728 profiles and 1,040,385 retained samples (~1 dbar spacing). This Level 2 layout does not identify phases: it is correctly shown as unclassified. A separate native Level 1 file for **2023-04-01 through 2023-04-07** retains 84 yo-yo profiles and 266,845 samples with motor-time phase segmentation. Full native Level 1 conversion exceeded this workstation's memory; use explicit date chunks for large native files, rather than silently truncating profiles. Both processed TOP-6 products are in the public catalog.
+
+## Share public TOP profiles
+
+Choose a deployment under **Explore TOP observations** and select **Copy link**. Each link loads the specified product with its full available date range. Local imports and current filters stay private. Opening a different public link reloads the workspace.
+
+The [WHOI program](https://www2.whoi.edu/site/itp/data/data-products/) supplied the TOP observations ([dataset DOI](https://doi.org/10.7289/v5mw2f7x)). These are independent viewer conversions. See the provenance panel for the source filename, SHA-256, screening statistics and derived calculations. Cite the original product when reusing observations. The public catalog includes available Level 2 data for TOP 2, 5–9 and 11–15, [TOP-3 Level 1](https://samjmlee.github.io/ocean-profile-viewer/?top=3) and a [TOP-6 Level 1 week](https://samjmlee.github.io/ocean-profile-viewer/?top=6-l1). TOP-20 and TOP-22 had only surface data in this collection. TOP-9 has substantial missing data. Coverage dates span retained profiles and may include gaps.
