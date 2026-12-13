@@ -8,6 +8,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await page.goto(base);
  const keys=await page.locator('#publicTop option').evaluateAll(opts=>opts.map(o=>o.value));
  assert.ok(keys.includes('6'));
+ await page.waitForFunction(()=>document.querySelector('iframe')?.contentWindow.explorerReady);
+ assert.equal(await page.locator('#publicTop').inputValue(),'6');
+ assert.equal(await page.evaluate(()=>viewerState().totalCount),12728);
+ assert.match(await page.innerText('#datasetSource'),/top6_level2\.nc/);
  for(const key of (process.argv.length>2?process.argv.slice(2):keys)){
   await page.selectOption('#publicTop',key);
   const url=await page.locator('#openTop').getAttribute('href');

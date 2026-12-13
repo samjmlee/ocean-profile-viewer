@@ -8,7 +8,7 @@ Research preview, v0.1.0. Independent community software, not an official WHOI p
 
 ## Start in one minute
 
-1. Open [TOP-6 Level 2](https://samjmlee.github.io/ocean-profile-viewer/?top=6) directly or choose **Load synthetic demo** to practice.
+1. The viewer opens TOP-6 Level 2 by default. Choose a different TOP dataset above the plots or select **Load synthetic demo**.
 2. Switch between **2D · Profiles** and **3D · Drift & section**. Both use the same imported dataset and retain the selected time (or the nearest available profile in the 3D phase).
 3. In 2D, choose **Pause only → Auto-fit observed dbar** to inspect a near-ice interval. Choose points or lines, fit x axes, or enter manual limits.
 4. Load your prepared `.json` or `.json.gz` with **Open local dataset**. Multiple deployments appear in the dataset menu.

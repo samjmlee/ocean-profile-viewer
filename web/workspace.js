@@ -30,7 +30,32 @@ function applyDates(){if(!current)return;const a=el('dateStart').value,b=el('dat
  const rs=current.records.filter(r=>r.t>=lo&&r.t<hi);if(!rs.length){el('dateNotice').textContent='No observations in these dates. Previous selection is unchanged.';return;}
  filteredRecords=rs;selectedTime=rs.reduce((best,r)=>Math.abs(r.t-selectedTime)<Math.abs(best-selectedTime)?r.t:best,rs[0].t);phaseOptions();el('dateNotice').textContent='';updateDateCoverage();showView();}
 function phaseOptions(){const previous=el('phase').value;el('phase').replaceChildren();for(const key of phases)if(filteredRecords.some(r=>r.segments[key].p.length)){const o=new Option(phaseLabels[key],key);el('phase').append(o)}if([...el('phase').options].some(o=>o.value===previous))el('phase').value=previous;else if([...el('phase').options].some(o=>o.value==='up'))el('phase').value='up'}
-function selectDataset(i){current=library[i];const spacing=current.sampling?.median_positive_pressure_spacing_dbar;el('binWidth').value=finite(spacing)&&spacing>=1.75?'2':finite(spacing)&&spacing>=.75?'1':'0.25';selectedTime=current.records[0].t;resetDates();phaseOptions();const samples=current.records.reduce((s,r)=>s+phases.reduce((a,k)=>a+r.segments[k].p.length,0),0);el('summary').textContent=`${current.name} · ${current.level||'unspecified level'} / ${current.product||'unspecified product'} · sample Δp ${finite(current.sampling?.median_positive_pressure_spacing_dbar)?current.sampling.median_positive_pressure_spacing_dbar.toFixed(3)+' dbar':'not reported'} · ${current.records.length.toLocaleString()} profiles · ${samples.toLocaleString()} samples · ${current.synthetic?'SYNTHETIC DEMONSTRATION — NOT OBSERVATIONS':publicData.has(current)?'WHOI · public TOP observations':'Local observations'}`;el('metadata').textContent=JSON.stringify(current.provenance,null,2);showView()}
+function selectDataset(i){current=library[i];const spacing=current.sampling?.median_positive_pressure_spacing_dbar;el('binWidth').value=finite(spacing)&&spacing>=1.75?'2':finite(spacing)&&spacing>=.75?'1':'0.25';selectedTime=current.records[0].t;resetDates();phaseOptions();const samples=current.records.reduce((s,r)=>s+phases.reduce((a,k)=>a+r.segments[k].p.length,0),0);el('summary').textContent=`${current.name} · ${current.level||'unspecified level'} / ${current.product||'unspecified product'} · sample Δp ${finite(current.sampling?.median_positive_pressure_spacing_dbar)?current.sampling.median_positive_pressure_spacing_dbar.toFixed(3)+' dbar':'not reported'} · ${current.records.length.toLocaleString()} profiles · ${samples.toLocaleString()} samples · ${current.synthetic?'SYNTHETIC DEMONSTRATION — NOT OBSERVATIONS':publicData.has(current)?'WHOI · public TOP observations':'Local observations'}`;el('metadata').textContent=JSON.stringify(current.provenance,null,2);showDataSource(current);showView()}
+function showDataSource(dataset){
+ const source=el('datasetSource');
+ source.replaceChildren();
+ source.hidden=!publicData.has(dataset);
+ if(source.hidden)return;
+
+ const file=dataset.provenance.source;
+ const top6=file==='top6_level2.nc'||file==='top6_raw.nc';
+ const product=dataset.level==='L2'?'Level 2, pressure-bin averages':'Level 1';
+ source.append('Data source: Woods Hole Oceanographic Institution Ice-Tethered Profiler Program. ',product,'. ');
+ const filename=document.createElement('code');
+ filename.textContent=file;
+ source.append(filename,'. ');
+ const links=[
+  [top6?'WHOI TOP-6 deployment':'WHOI data products',top6?'https://www2.whoi.edu/site/itp/data/completed-missions/top-006/':'https://www2.whoi.edu/site/itp/data/data-products/'],
+  ['Program DOI 10.7289/v5mw2f7x','https://doi.org/10.7289/v5mw2f7x'],
+  ['Citation and methods','https://github.com/samjmlee/ocean-profile-viewer/blob/main/docs/SOURCES.md']
+ ];
+ for(const [label,url] of links){
+  const link=document.createElement('a');
+  link.href=url;
+  link.textContent=label;
+  source.append(link,' ');
+ }
+}
 function addDataset(d){validate(d);library.push(d);el('dataset').append(new Option(d.name+(d.synthetic?' · synthetic demo':''),library.length-1));el('dataset').value=library.length-1;selectDataset(library.length-1)}
 function showView(){if(!current)return;el('notice').textContent=mode==='3d'?'3D uses '+el('binWidth').value+' dbar median display bins; empty bins are not interpolated. Native samples remain in 2D. Phase: '+phaseLabels[el('phase').value]:'';el('view2d').classList.toggle('active',mode==='2d');el('view3d').classList.toggle('active',mode==='3d');for(const m of ['2d','3d'])el('view'+m).setAttribute('aria-pressed',String(mode===m));const frame=document.createElement('iframe');frame.title=mode==='2d'?'Native profile explorer':'Three-dimensional drift explorer';frame.src=`views/${mode}/index.html`;el('viewerHost').replaceChildren(frame)}
 window.OceanWorkspace={

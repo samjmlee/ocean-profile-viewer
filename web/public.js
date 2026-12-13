@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const picker=el('publicTop'),status=el('publicStatus'),link=el('openTop');
- const requested=new URLSearchParams(location.search).get('top');
+ const requested=new URLSearchParams(location.search).get('top') ?? '6';
  for(const item of topCatalog){
   picker.add(new Option(item.name+' · '+item.level+' · '+item.start+' – '+item.end+' · '+item.mb+' MB',item.key));
  }
@@ -16,10 +16,9 @@
  refresh();
  el('shareTop').onclick=async()=>{
   const url=link.href;
-  try{await navigator.clipboard.writeText(url);status.textContent='Deployment link copied. It opens the entire available date range.'}
+  try{await navigator.clipboard.writeText(url);status.textContent='Dataset link copied.'}
   catch{status.textContent=url}
  };
- if(!requested)return;
  const entry=topCatalog.find(x=>x.key===requested);
  if(!entry){status.textContent='Deployment unavailable. Select another TOP above.';return}
  async function load(){
